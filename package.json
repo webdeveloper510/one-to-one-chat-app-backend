@@ -4,13 +4,13 @@
   "description": "> A one to one chat application built using Node.js/Express/Socket.io and PostgreSQL/Sequelize ORM",
   "main": "index.js",
   "scripts": {
-    "start": "node --require @babel/polyfill build/index.js",
-    "dev-start": "nodemon --exec babel-node ./src/index.js",
+    "start": "node init && node --require @babel/polyfill build/index.js",
+    "dev-start": "node init && nodemon --exec babel-node ./src/index.js",
     "db-migrate": "sequelize db:migrate",
     "seed": "sequelize db:seed:all",
     "clean": "rm -rf build && mkdir build",
-    "build-src": "babel -d ./build ./src -s",
-    "build": "npm run clean && npm run build-src"
+    "build-src": "node init && babel -d ./build ./src -s",
+    "build": "node init && npm run clean && npm run build-src"
   },
   "dependencies": {
     "@babel/cli": "^7.8.4",
